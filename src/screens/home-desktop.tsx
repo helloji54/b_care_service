@@ -1,3 +1,5 @@
+import ShopPhoto from "@/components/ShopPhoto";
+import HomeFaq from "@/components/HomeFaq";
 import { ServiceMini, ServiceEmpty } from "@/components/ServiceCards";
 import type { Service } from "@/data/services";
 import ShopMap from "@/components/ShopMap";
@@ -614,6 +616,8 @@ Call 8910400530
 </div>
 </div>
 </section>
+<ShopPhoto />
+<HomeFaq />
 </main>
 <footer className="bg-light-surface-container-low border-t border-light-outline-variant py-xl">
 <div className="max-w-[1200px] mx-auto px-md md:px-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xl">

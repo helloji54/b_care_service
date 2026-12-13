@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { ALLOW_INDEXING, SITE_URL } from "@/lib/site";
+import { businessSchema, jsonLd } from "@/lib/seo";
 
 // Self-hosted (no build-time call to Google Fonts, no third-party request at runtime).
 const inter = localFont({
@@ -18,6 +19,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "./" },
   robots: ALLOW_INDEXING ? { index: true, follow: true } : { index: false, follow: false },
   openGraph: { siteName: "B Care Service", locale: "en_IN", type: "website" },
+  verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION },
+  twitter: { card: "summary_large_image" },
   title: { default: "B Care Service", template: "%s" },
   description: "Phone repair and spare parts in Kolkata. Walk in or book a doorstep visit on WhatsApp.",
 };
@@ -25,7 +28,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={inter.variable}>
-      <body>{children}</body>
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(businessSchema)} />
+        {children}
+      </body>
     </html>
   );
 }

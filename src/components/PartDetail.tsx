@@ -5,6 +5,7 @@ import { BRAND_LOGO, optimizedSrc, srcSetFor, partImage, warrantyLabel, type Spa
 import { formatInr } from "@/lib/format";
 import { SITE_URL } from "@/lib/site";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { jsonLd } from "@/lib/seo";
 
 const STOCK_BADGE: Record<string, string> = {
   "In stock": "bg-light-in-stock-container text-light-on-in-stock-container",
@@ -34,8 +35,33 @@ export default function PartDetail({ part, all }: { part: SparePart; all: SpareP
   const related = all.filter((p) => p.id !== part.id && (p.brand === part.brand || p.category === part.category)).slice(0, 3);
   const ctaLabel = part.stock === "Out of stock" ? "Check ETA on WhatsApp" : "Enquire on WhatsApp";
 
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: part.title,
+    brand: part.brand ? { "@type": "Brand", name: part.brand } : undefined,
+    category: part.category,
+    offers: {
+      "@type": "Offer",
+      url,
+      price: part.price,
+      priceCurrency: "INR",
+      availability: `https://schema.org/${part.stock === "Out of stock" ? "OutOfStock" : "InStock"}`,
+      seller: { "@id": `${SITE_URL}/#business` },
+    },
+  };
+  const crumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [["Home", "/"], ["Spare Parts", "/spare-parts"], [part.title, `/spare-parts/${part.slug}`]].map(
+      ([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE_URL}${path}` }),
+    ),
+  };
+
   return (
     <div className="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col pb-2xl md:pb-0">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(productSchema)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(crumbs)} />
       <header className="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-md h-[64px] md:h-[72px] flex items-center justify-between gap-sm">
         <Link href="/" className="flex items-center gap-sm">
           <span className="w-8 h-8 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">

@@ -1,3 +1,5 @@
+import ShopPhoto from "@/components/ShopPhoto";
+import HomeFaq from "@/components/HomeFaq";
 import { finderPartsHref, type FinderData } from "@/data/finder";
 import Photo from "@/components/Photo";
 import { BUSINESS_CONFIG } from "@/config/business";
@@ -147,6 +149,8 @@ B Care Service, Pancheshwar Nath Shiv Mandir, East, Ghosh Para Rd, Singur, West 
 Hours: {BUSINESS_CONFIG.hours}
 </p>
 </section>
+<ShopPhoto />
+<HomeFaq />
 </main>
 <div className="fixed bottom-0 inset-x-0 z-40 bg-light-surface border-t border-light-outline-variant px-md py-sm grid grid-cols-2 gap-sm">
 <a href="tel:+918910400530" className="inline-flex items-center justify-center min-h-[44px] rounded-sm bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-lg">

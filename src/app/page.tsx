@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { SITE_URL } from "@/lib/site";
+import { faqSchema, jsonLd } from "@/lib/seo";
 import Variant from "@/components/Variant";
 import HomeDesktop from "@/screens/home-desktop";
 import HomeMobile from "@/screens/home-mobile";
@@ -13,23 +14,8 @@ import { desktopCardHtml, mobileCardHtml } from "@/lib/part-cards";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Phone Repair and Spare Parts in Kolkata | B Care Service",
-  description: "Phone repair and spare parts in Kolkata. Walk in or book a doorstep visit on WhatsApp.",
-};
-
-const localBusiness = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: BUSINESS_CONFIG.shopName,
-  url: SITE_URL,
-  telephone: "+" + BUSINESS_CONFIG.phoneE164,
-  email: BUSINESS_CONFIG.email,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: BUSINESS_CONFIG.streetAddress,
-    addressLocality: BUSINESS_CONFIG.city,
-    addressCountry: "IN",
-  },
+  title: "Mobile Repair in Jagatdal, Kolkata | B Care Service",
+  description: "Mobile phone repair and spare parts shop at Jagatdal Purani Bazaar, West Bengal. Walk in or book doorstep repair on WhatsApp: 8910400530.",
 };
 
 export default async function Page() {
@@ -46,7 +32,7 @@ export default async function Page() {
       <script id="parts-data" type="application/json" dangerouslySetInnerHTML={{ __html: partsJson }} />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusiness).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={jsonLd(faqSchema)}
       />
       <Variant name="home-desktop" className="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col pb-2xl md:pb-0 max-md:hidden">
         <HomeDesktop featuredHtml={featuredHtml} finder={finder} brands={brandCards(parts)} categories={categoryCards(parts)} services={services} />

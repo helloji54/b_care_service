@@ -1,3 +1,4 @@
+import ShopPhoto from "@/components/ShopPhoto";
 import ShopMap from "@/components/ShopMap";
 import Photo from "@/components/Photo";
 import { BUSINESS_CONFIG } from "@/config/business";
@@ -248,6 +249,7 @@ Call shop
 <ShopMap className="lg:col-span-7" heightClass="h-[320px] lg:h-full lg:min-h-[320px]" />
 </div>
 </section>
+<ShopPhoto />
 </main>
 <footer className="bg-light-surface border-t border-light-outline-variant py-xl">
 <div className="max-w-[1200px] mx-auto px-md md:px-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xl">

@@ -188,7 +188,7 @@ export function initSparePartsDesktop(root: HTMLElement, PHONE: string) {
         browseEl.id = "brand-browse";
         gridEl.parentElement.insertBefore(browseEl, gridEl.parentElement.firstChild);
       }
-      var BROWSE_CATS = orderCategories(PARTS_DATA);
+      var BROWSE_CATS = ORDER_CATS;
       var CARD = "bg-light-surface border border-light-outline-variant rounded p-md flex flex-col gap-sm";
       function renderBrowse() {
         var brand = brandSelect.value, category = categorySelect.value, html;
