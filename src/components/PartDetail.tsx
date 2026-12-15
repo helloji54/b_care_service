@@ -1,7 +1,8 @@
 import Link from "next/link";
 import SimpleMenu from "@/components/SimpleMenu";
+import PartGallery from "@/components/PartGallery";
 import { BUSINESS_CONFIG } from "@/config/business";
-import { BRAND_LOGO, optimizedSrc, srcSetFor, partImage, warrantyLabel, type SparePart } from "@/data/parts";
+import { BRAND_LOGO, partImage, warrantyLabel, type SparePart } from "@/data/parts";
 import { formatInr } from "@/lib/format";
 import { SITE_URL } from "@/lib/site";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -33,6 +34,7 @@ export default function PartDetail({ part, all }: { part: SparePart; all: SpareP
   const tel = `tel:+${BUSINESS_CONFIG.phoneE164}`;
   const codes = part.fits.split(",").filter(Boolean).map((c) => c.trim());
   const related = all.filter((p) => p.id !== part.id && (p.brand === part.brand || p.category === part.category)).slice(0, 3);
+  const gallery = part.images && part.images.length > 0 ? part.images : [partImage(part)];
   const ctaLabel = part.stock === "Out of stock" ? "Check ETA on WhatsApp" : "Enquire on WhatsApp";
 
   const productSchema = {
@@ -95,34 +97,12 @@ export default function PartDetail({ part, all }: { part: SparePart; all: SpareP
           </nav>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-md md:gap-xl">
-            <div className="relative aspect-[4/3] bg-light-surface border border-light-outline-variant rounded overflow-hidden">
-              <img
-                src={optimizedSrc(partImage(part), 828)}
-                srcSet={srcSetFor(partImage(part), [828, 1200]) || undefined}
-                sizes="(min-width: 768px) 50vw, 100vw"
-                alt={part.title}
-                width={800}
-                height={600}
-                fetchPriority="high"
-                className="w-full h-full object-cover"
-              />
-              {BRAND_LOGO[part.brand] && (
-                <span className="absolute top-sm left-sm w-8 h-8 rounded-sm bg-light-surface border border-light-outline-variant flex items-center justify-center">
-                  <img src={BRAND_LOGO[part.brand]} alt={part.brand} className="w-5 h-5" />
-                </span>
-              )}
-            </div>
-            {part.images && part.images.length > 1 && (
-              <ul className="flex gap-sm md:col-start-1">
-                {part.images.map((u, i) => (
-                  <li key={u}>
-                    <a href={optimizedSrc(u, 1200)} target="_blank" rel="noopener noreferrer" className="block w-20 h-20 rounded-sm overflow-hidden border border-light-outline-variant">
-                      <img src={optimizedSrc(u, 128)} alt={`${part.title} photo ${i + 1}`} width={80} height={80} loading="lazy" decoding="async" className="w-full h-full object-cover" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <PartGallery
+              images={gallery}
+              title={part.title}
+              logo={BRAND_LOGO[part.brand]}
+              brand={part.brand}
+            />
 
             <div className="bg-light-surface border border-light-outline-variant rounded p-md md:p-lg flex flex-col gap-md">
               <div className="flex flex-wrap items-center gap-sm">
