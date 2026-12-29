@@ -4,8 +4,8 @@ import { BUSINESS_CONFIG } from "@/config/business";
 export default function ShopMap({ heightClass = "h-[320px]", className = "" }: { heightClass?: string; className?: string }) {
   const q = encodeURIComponent(BUSINESS_CONFIG.mapQuery);
   const embed = `https://www.google.com/maps?q=${q}&output=embed`;
-  const open = `https://www.google.com/maps/search/?api=1&query=${q}`;
-  const directions = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+  const open = `https://www.google.com/maps/search/?api=1&query=${q}&query_place_id=${BUSINESS_CONFIG.mapPlaceId}`;
+  const directions = `https://www.google.com/maps/dir/?api=1&destination=${q}&destination_place_id=${BUSINESS_CONFIG.mapPlaceId}`;
   const link =
     "inline-flex items-center justify-center px-md py-sm min-h-[44px] rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant hover:border-light-primary font-label text-label-lg";
   return (
