@@ -19,9 +19,10 @@ export function searchSelect(select: HTMLSelectElement, name: string): void {
   const label = () => { button.textContent = (select.selectedOptions[0]?.textContent || "") + " ▾"; };
   const close = () => { panel.classList.add("hidden"); button.setAttribute("aria-expanded", "false"); };
   const draw = () => {
-    const q = input.value.trim().toLowerCase();
+    const flat = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, ""); // "i phone" = "iPhone"
+    const q = flat(input.value);
     list.innerHTML = "";
-    Array.from(select.options).filter((o) => (o.textContent || "").toLowerCase().includes(q)).forEach((o) => {
+    Array.from(select.options).filter((o) => flat(o.textContent || "").includes(q)).forEach((o) => {
       const item = document.createElement("button");
       item.type = "button";
       item.className = "block w-full text-left px-sm min-h-[40px] rounded-sm text-body-md hover:bg-light-surface-container-low";
