@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { ALLOW_INDEXING, SITE_URL } from "@/lib/site";
 import { businessSchema, jsonLd } from "@/lib/seo";
+import DevCredit from "@/components/DevCredit";
 
 // Self-hosted (no build-time call to Google Fonts, no third-party request at runtime).
 const inter = localFont({
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(businessSchema)} />
         {children}
+        <DevCredit />
       </body>
     </html>
   );
