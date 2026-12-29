@@ -4,8 +4,9 @@ export const BUSINESS_CONFIG = {
   city: "Kolkata",
   streetAddress: "Pancheshwar Nath Shiv Mandir, East, Ghosh Para Rd, Singur",
   postcode: "743125",
-  // Text Google Maps searches for the pin. Replace with the exact place name or "lat,lng" if the pin lands wrong.
-  mapQuery: "Pancheshwar Nath Shiv Mandir, East, Ghosh Para Rd, Singur, 743125, West Bengal, India",
+  // Shop's Google Maps listing: name + address for search, place ID for the exact shop.
+  mapQuery: "B Care Service, Pancheshwar Nath Shiv Mandir, East, Ghosh Para Rd, Singur, West Bengal 743125",
+  mapPlaceId: "ChIJIw5Nwc-R-DkREqptMkis5Do",
   phoneDisplay: "8910400530",
   phoneE164: "918910400530", // country code 91 + number, required by wa.me
   email: "jafaraliansari54@gmail.com",
