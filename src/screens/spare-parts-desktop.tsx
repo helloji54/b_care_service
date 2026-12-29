@@ -323,7 +323,6 @@ Under ₹3,400
 </label>
 </aside>
 <div className="lg:col-span-9 flex flex-col gap-lg">
-<div id="brand-browse" style={{ minHeight: 124 }} />
 <div className="bg-light-surface border border-light-outline-variant rounded px-md py-sm flex flex-wrap items-center justify-between gap-md">
 <p id="results-count" className="font-body text-body-md text-light-on-surface tabular-nums">
 {initialCountText(parts.length)}

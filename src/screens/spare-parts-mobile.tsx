@@ -38,7 +38,6 @@ Spare Parts
 </div>
 <input id="m-search" aria-label="Search spare parts by model, A-number or SKU" type="search" placeholder="Search model, A-number, or SKU..." className="w-full min-h-[44px] px-md py-sm rounded-sm bg-light-surface text-light-on-surface placeholder:text-light-outline border border-light-outline-variant text-body-md" />
 </div>
-<div id="brand-browse" style={{ minHeight: 190 }} />
 <div className="grid grid-cols-2 gap-sm">
 <select id="m-brand" aria-label="Filter by brand" className="w-full min-h-[44px] px-sm py-xs rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant text-body-md">
 <option value="all">All brands</option>
@@ -46,7 +45,7 @@ Spare Parts
 <select id="m-category" aria-label="Filter by category" className="w-full min-h-[44px] px-sm py-xs rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant text-body-md">
 <option value="all">All categories</option>
 </select>
-<select id="m-stock" aria-label="Filter by stock" className="w-full min-h-[44px] px-sm py-xs rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant text-body-md col-span-2">
+<select id="m-stock" aria-label="Filter by stock" className="w-full min-h-[44px] px-sm py-xs rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant text-body-md">
 <option value="all">All stock</option>
 </select>
 </div>
