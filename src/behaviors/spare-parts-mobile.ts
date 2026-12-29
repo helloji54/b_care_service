@@ -3,6 +3,7 @@ import { readParts, orderCategories } from "@/data/parts-client";
 
 let PARTS: SparePart[] = [];
 import { searchParts } from "@/lib/search";
+import { searchFeedback } from "./search-feedback";
 import { searchSelect } from "./search-select";
 import { PAGE_SIZE, mountPager, renderPager } from "./pager";
 import { wireDrawer } from "./drawer";
@@ -86,7 +87,7 @@ export function initSparePartsMobile(root: HTMLElement): void {
       : '<p class="font-body text-body-md text-light-on-surface-variant p-md bg-light-surface border border-light-outline-variant rounded">No matching spare parts found. Change the filters or search again.</p>';
   }
 
-  search.addEventListener("input", render);
+  searchFeedback(search, [brand, model, category, stock], count, list, render);
   [brand, model, category, stock].forEach((el) => el.addEventListener("change", render));
   render();
   searchSelect(brand, "brand");

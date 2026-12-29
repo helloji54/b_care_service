@@ -3,6 +3,7 @@
 import { BRAND_LOGO as BRAND_LOGO_DATA } from "@/data/parts";
 import { readParts, orderCategories } from "@/data/parts-client";
 import { searchParts } from "@/lib/search";
+import { searchFeedback } from "./search-feedback";
 import { searchSelect } from "./search-select";
 import { PAGE_SIZE, mountPager, renderPager } from "./pager";
 import { desktopCardHtml } from "@/lib/part-cards";
@@ -169,7 +170,7 @@ export function initSparePartsDesktop(root: HTMLElement, PHONE: string) {
       [qualitySelect, stockSelect, priceSelect, sortSelect].forEach(function (el) {
         el.addEventListener("change", renderParts);
       });
-      searchInput.addEventListener("input", renderParts);
+      searchFeedback(searchInput, [brandSelect, modelSelect, categorySelect], resultsCountEl, gridEl, renderParts);
       clearBtn.addEventListener("click", resetAllFilters);
       emptyResetBtn.addEventListener("click", resetAllFilters);
 
