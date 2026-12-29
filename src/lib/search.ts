@@ -2,6 +2,10 @@
 type Item = { title: string; brand: string; model: string; fits: string; sku: string; category: string; quality: string };
 
 const SAME = [
+  ["iphone", "apple", "ifone", "aiphone"],
+  ["xiaomi", "redmi", "poco"],
+  ["pixel", "google"],
+  ["motorola", "moto"],
   ["display", "screen", "lcd", "oled", "folder", "combo"],
   ["battery", "batery", "betri"],
   ["charging", "charger"],
@@ -10,6 +14,23 @@ const SAME = [
   ["back", "rear"],
 ];
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+// Words people type that do not describe a part
+const FILLER = new Set(["ka", "ke", "ki", "for", "of", "wala", "wali", "mobile", "phone", "price", "chahiye"]);
+const NAMES = ["iphone", "oneplus", "samsung", "oppo", "vivo", "realme", "redmi", "xiaomi", "motorola", "ipad"];
+
+// "i phone" -> "iphone", "one plus" -> "oneplus": joins words that were split by a space
+function toTokens(query: string, known: Set<string>): string[] {
+  const raw = norm(query).split(" ").filter(Boolean);
+  const out: string[] = [];
+  for (let i = 0; i < raw.length; i++) {
+    const both = raw[i] + (raw[i + 1] ?? "");
+    if (raw[i + 1] && known.has(both)) { out.push(both); i++; }
+    else out.push(raw[i]);
+  }
+  const useful = out.filter((t) => !FILLER.has(t));
+  return useful.length ? useful : out;
+}
 
 // Number of typing mistakes (wrong, missing, extra or swapped letters)
 function distance(a: string, b: string): number {
@@ -32,7 +53,9 @@ function has(word: string, words: string[], joined: string): boolean {
 
 // Best matches first. If nothing has every word, returns parts with some of the words (related = true).
 export function searchParts<T extends Item>(parts: T[], query: string): { rows: T[]; related: boolean } {
-  const tokens = norm(query).split(" ").filter(Boolean);
+  const known = new Set(NAMES);
+  parts.forEach((p) => norm(p.title + " " + p.brand + " " + p.model).split(" ").forEach((w) => known.add(w)));
+  const tokens = toTokens(query, known);
   if (!tokens.length) return { rows: parts, related: false };
   const scored = parts.map((p) => {
     const text = norm([p.title, p.brand, p.model, p.fits, p.sku, p.category, p.quality].join(" "));
