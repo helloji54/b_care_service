@@ -90,7 +90,7 @@ export function initSparePartsDesktop(root: HTMLElement, PHONE: string) {
           if (sort === "price-asc") return a.price - b.price;
           if (sort === "price-desc") return b.price - a.price;
           if (sort === "name-asc") return a.title.localeCompare(b.title);
-          return Number(a.id) - Number(b.id);
+          return 0; // keep database order (ids are not numbers)
         });
 
         var pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));

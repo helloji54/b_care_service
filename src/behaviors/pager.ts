@@ -16,6 +16,12 @@ export function mountPager(anchor: HTMLElement, onGo: (page: number) => void): H
   return nav;
 }
 
+// Only 3 page numbers at a time: 1-3, then 4-6, and so on.
+export function pageList(page: number, pages: number): number[] {
+  const start = Math.floor((page - 1) / 3) * 3 + 1;
+  return Array.from({ length: Math.min(3, pages - start + 1) }, (_, i) => start + i);
+}
+
 export function renderPager(nav: HTMLElement, page: number, pages: number): void {
   if (pages <= 1) {
     nav.innerHTML = "";
@@ -28,7 +34,7 @@ export function renderPager(nav: HTMLElement, page: number, pages: number): void
   const active = base + "bg-light-primary text-light-on-primary border-light-primary";
   const off = base + "bg-light-surface text-light-on-surface-variant border-light-outline-variant opacity-50 cursor-not-allowed";
   let html = '<button type="button" data-page="' + (page - 1) + '" class="' + (page === 1 ? off : idle) + '"' + (page === 1 ? " disabled" : "") + ">Prev</button>";
-  for (let i = 1; i <= pages; i++) {
+  for (const i of pageList(page, pages)) {
     html += '<button type="button" data-page="' + i + '" class="' + (i === page ? active : idle) + '"' + (i === page ? ' aria-current="page"' : "") + ' aria-label="Page ' + i + '">' + i + "</button>";
   }
   html += '<button type="button" data-page="' + (page + 1) + '" class="' + (page === pages ? off : idle) + '"' + (page === pages ? " disabled" : "") + ">Next</button>";
